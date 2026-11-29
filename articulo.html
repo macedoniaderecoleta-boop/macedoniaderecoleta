@@ -3,15 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El esplendor de la fachada: proporción, mármol y la arquitectura que desafía al tiempo — Macedonia</title>
+  <title>Macedonia — Revista Cultural</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Josefin+Sans:wght@600;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Evita el destello de contenido de ejemplo mientras carga el artículo */
+    html.cms-loading main,
+    html.cms-loading .topbar {
+      opacity: 0;
+    }
+    main, .topbar {
+      transition: opacity 0.18s ease-in;
+    }
+  </style>
+  <script>
+    if (window.location.search.indexOf('nota=') > -1) {
+      document.documentElement.classList.add('cms-loading');
+      setTimeout(function () {
+        document.documentElement.classList.remove('cms-loading');
+      }, 1500);
+    }
+  </script>
 </head>
 <body>
 
-  <!-- ENCABEZADO COMPLETO FIJO (Exactamente el mismo del home) -->
+  <!-- ENCABEZADO COMPLETO FIJO -->
   <div class="header-sticky-wrapper">
     
     <div class="sub-nav-bar">
@@ -55,10 +73,9 @@
 
   </div>
 
-  <!-- CUERPO DEL ARTÍCULO (Lectura pausada y sobria) -->
+  <!-- CUERPO DEL ARTÍCULO -->
   <main class="article-container">
     
-    <!-- Encabezado editorial del texto -->
     <header class="article-header">
       <div class="article-section-tag" id="article-section">Arquitectura &bull; Ensayo Urbano</div>
       <h1 class="article-main-title" id="article-title">El esplendor de la fachada: proporción, mármol y la arquitectura que desafía al tiempo</h1>
@@ -76,7 +93,6 @@
       </div>
     </header>
 
-    <!-- Imagen Principal con Epígrafe Editorial -->
     <figure class="article-lead-figure" id="article-figure">
       <img src="hotel.jpg" alt="Fachada histórica señorial" class="article-lead-image" id="article-image">
       <figcaption class="article-img-caption" id="article-caption">
@@ -84,69 +100,24 @@
       </figcaption>
     </figure>
 
-    <!-- Contenido y Desarrollo del Texto -->
     <div class="article-body-content" id="article-body">
-      
       <p class="lead-paragraph">
-        Caminar por las veredas de Recoleta durante las primeras horas de la mañana permite redescubrir una cualidad que suele pasar desapercibida bajo el rumor del tráfico moderno: el peso visual de las fachadas concebidas bajo la lógica de la permanencia. En una época dominada por cerramientos de vidrio efímeros y tabiques de rápida obsolescencia, las construcciones erigidas en las primeras décadas del siglo pasado continúan emitiendo un mensaje de rigor constructivo que merece ser analizado con detenimiento.
+        Caminar por las veredas de Recoleta durante las primeras horas de la mañana permite redescubrir una cualidad que suele pasar desapercibida bajo el rumor del tráfico moderno: el peso visual de las fachadas concebidas bajo la lógica de la permanencia.
       </p>
-
-      <p>
-        No se trata meramente de nostalgia o de un apego romántico a las formas académicas francesas o de raíz neoclásica. El verdadero valor de estos inmuebles radica en la correspondencia exacta entre su estructura portante y la resolución de sus frentes. Cada moldura, cada buña tallada sobre la piedra París y cada zócalo de granito no operaban como adornos pegados a posteriori, sino como un sistema inteligente de escurrimiento de aguas pluviales y control de la sombra.
-      </p>
-
-      <!-- Cita destacada (Pull Quote) -->
-      <blockquote class="article-pullquote">
-        «La arquitectura clásica porteña no buscaba deslumbrar por la novedad estridente, sino afirmar un pacto silencioso con el siglo venidero.»
-      </blockquote>
-
-      <p>
-        Cuando el arquitecto dibujaba en su tablero la modulación de las aberturas, entendía que el espacio interior no comenzaba en el límite del dormitorio o la sala de estar, sino en la profundidad del vano exterior. Esos muros de sesenta centímetros de espesor ofrecen una inercia térmica y acústica que ninguna tecnología contemporánea ha logrado emular con igual nobleza material.
-      </p>
-
-      <h3 class="article-subheading">El diálogo entre la piedra y la luz matinal</h3>
-
-      <p>
-        Al observar la ochava de Juncal y la avenida, el observador atento nota la sutil curvatura con la que se remata el encuentro entre las calles. No hay vértices agresivos. El ojo descansa sobre la cornisa continua que unifica las alturas normadas de la manzana, generando un corredor visual donde el cielo y el follaje de las tipas componen un marco de serenidad urbana.
-      </p>
-
-      <!-- Recurso multimedia incrustado (Ejemplo de video o audiovisual) -->
-      <div class="article-media-embed">
-        <div class="embed-responsive-box">
-          <iframe 
-            src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" 
-            title="Registro audiovisual complementario" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-          </iframe>
-        </div>
-        <span class="embed-caption">Registro de campo: Levantamiento fotográfico y sonoro del eje patrimonial de la comuna.</span>
-      </div>
-
-      <p>
-        Preservar esta escala no constituye un mero ejercicio conservacionista de museo al aire libre; es una defensa de la calidad de vida ciudadana. En la medida en que una comunidad comprende el valor de sus hitos arquitectónicos, desarrolla una mirada crítica capaz de exigir que la nueva arquitectura pública y privada dialogue con respeto ante la memoria del suelo que ocupa.
-      </p>
-
     </div>
 
-    <!-- Cierre del texto y etiquetas de la nota -->
     <div class="article-tags-wrap" id="article-tags-wrap">
-      <span class="tags-title">Temas relacionados:</span>
-      <a href="#" class="article-tag">Arquitectura</a>
-      <a href="#" class="article-tag">Patrimonio Histórico</a>
-      <a href="#" class="article-tag">Recoleta</a>
-      <a href="#" class="article-tag">Urbanismo</a>
+      <span class="tags-title">Sección:</span>
+      <a href="index.html" class="article-tag">Cultura</a>
     </div>
 
-    <!-- Enlace para volver a la portada -->
     <div class="article-return-bar">
-      <a href="index.html" class="btn-return" id="btn-return-home">&larr; Volver a la portada de la Edición N° 1</a>
+      <a href="index.html" class="btn-return" id="btn-return-home">&larr; Volver a la portada</a>
     </div>
 
   </main>
 
-  <!-- PIE DE PÁGINA NEGRO (Exactamente el mismo del home) -->
+  <!-- PIE DE PÁGINA NEGRO -->
   <footer class="footer-dark">
     <div class="container">
       
@@ -208,6 +179,7 @@
             <li><a href="pagina.html?doc=patrocinio">Patrocinio y Mecenazgo</a></li>
             <li><a href="pagina.html?doc=transparencia">Política de Transparencia</a></li>
             <li><a href="archivo.html">Hemeroteca de Ediciones</a></li>
+            <li><a href="creditos.html">Staff &amp; Directorio</a></li>
           </ul>
         </div>
 
@@ -224,27 +196,37 @@
     </div>
   </footer>
 
-  <!-- LECTOR DINÁMICO DE ARTÍCULOS DESDE PAGES CMS -->
+  <!-- LECTOR DINÁMICO SINCRONIZADO CON GITHUB / PAGES CMS -->
   <script>
-    (function () {
-      const cacheBust = '?v=' + Date.now();
+    (async function () {
+      const cacheBust = `?v=${Date.now()}`;
 
-      function parseFrontmatter(mdText) {
-        const match = mdText.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
-        if (!match) return { data: {}, body: mdText };
+      function parseFrontmatter(md) {
+        const match = md.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+        if (!match) return { data: {}, body: md };
         const data = {};
-        match[1].split('\n').forEach(line => {
+        let currentKey = null;
+        match[1].split(/\r?\n/).forEach(line => {
+          if (/^\s+/.test(line) && currentKey && typeof data[currentKey] === 'string') {
+            data[currentKey] += ' ' + line.trim().replace(/^['"]|['"]$/g, '');
+            return;
+          }
           const idx = line.indexOf(':');
           if (idx > -1) {
             const key = line.slice(0, idx).trim();
             let val = line.slice(idx + 1).trim();
-            if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-              val = val.slice(1, -1);
-            }
+            val = val.replace(/^['"]|['"]$/g, '');
             data[key] = val;
+            currentKey = key;
           }
         });
         return { data, body: match[2].trim() };
+      }
+
+      function encodeImagePath(src) {
+        if (!src) return '';
+        const clean = src.startsWith('/') ? src.slice(1) : src;
+        return clean.split('/').map(seg => encodeURIComponent(seg)).join('/');
       }
 
       function formatInlineMarkdown(text) {
@@ -258,7 +240,7 @@
       }
 
       function renderMarkdownBody(mdBody) {
-        const blocks = mdBody.split(/\n\s*\n/);
+        const blocks = mdBody.split(/\r?\n\s*\r?\n/);
         let isFirstParagraph = true;
         return blocks.map(block => {
           const trimmed = block.trim();
@@ -275,7 +257,7 @@
           }
           const cls = isFirstParagraph ? ' class="lead-paragraph"' : '';
           isFirstParagraph = false;
-          return '<p' + cls + '>' + formatInlineMarkdown(trimmed).replace(/\n/g, '<br>') + '</p>';
+          return '<p' + cls + '>' + formatInlineMarkdown(trimmed).replace(/\r?\n/g, '<br>') + '</p>';
         }).join('\n');
       }
 
@@ -290,98 +272,126 @@
         return day + ' de ' + month + ' de ' + parts[0];
       }
 
-      // 1. Cargar datos de edición vigente
-      fetch('contenido/portada.json' + cacheBust)
-        .then(r => r.ok ? r.json() : null)
-        .then(portada => {
-          if (!portada) return;
-          if (portada.edicion) {
-            document.getElementById('topbar-edition').innerHTML = 'Buenos Aires &bull; ' + portada.edicion;
-            document.getElementById('btn-return-home').innerHTML = '&larr; Volver a la portada de la ' + portada.edicion;
-          }
-          if (portada.fecha) {
-            document.getElementById('topbar-date').textContent = portada.fecha;
-          }
-          if (portada.lema) {
-            document.getElementById('brand-claim').textContent = portada.lema;
-          }
-        })
-        .catch(() => {});
-
-      // 2. Cargar artículo solicitado por parámetro ?nota=...
-      const params = new URLSearchParams(window.location.search);
-      const notaFile = params.get('nota');
-      if (!notaFile) return;
-
-      const safeFile = notaFile.replace(/[^a-zA-Z0-9._-]/g, '');
-      fetch('contenido/articulos/' + safeFile + cacheBust)
-        .then(r => {
-          if (!r.ok) throw new Error('Nota no encontrada');
-          return r.text();
-        })
-        .then(raw => {
-          const { data, body } = parseFrontmatter(raw);
-          const titulo = data.titulo || data.title || 'Sin título';
-          const seccion = data.seccion || data.categoria || 'Cultura';
-          const bajada = data.bajada || data.copete || '';
-          const autor = data.autor || 'Redacción Macedonia';
-          const fecha = formatSpanishDate(data.fecha);
-          const imagen = (data.imagen || '').replace(/^\/+/, '');
-          const epigrafe = data.epigrafe || '';
-
-          document.title = titulo + ' — Macedonia';
-          document.getElementById('article-section').textContent = seccion;
-          document.getElementById('article-title').textContent = titulo;
-
-          const standfirstEl = document.getElementById('article-standfirst');
-          if (bajada) {
-            standfirstEl.textContent = bajada;
-            standfirstEl.style.display = '';
-          } else {
-            standfirstEl.style.display = 'none';
-          }
-
-          document.getElementById('article-byline').innerHTML = 'Por <strong>' + autor + '</strong>';
-
-          const words = body.split(/\s+/).filter(Boolean).length;
-          const mins = Math.max(1, Math.round(words / 200));
-          const infoParts = [];
-          if (fecha) infoParts.push('<span>Publicado el ' + fecha + '</span>');
-          infoParts.push('<span>Lectura estimada: ' + mins + ' ' + (mins === 1 ? 'minuto' : 'minutos') + '</span>');
-          document.getElementById('article-reading-info').innerHTML = infoParts.join('<span>&bull;</span>');
-
-          const figEl = document.getElementById('article-figure');
-          if (imagen) {
-            const imgEl = document.getElementById('article-image');
-            imgEl.src = imagen;
-            imgEl.alt = titulo;
-            const capEl = document.getElementById('article-caption');
-            if (epigrafe) {
-              capEl.textContent = epigrafe;
-              capEl.style.display = '';
-            } else {
-              capEl.style.display = 'none';
+      try {
+        // 1. Edición vigente
+        try {
+          const resPortada = await fetch(`contenido/portada.json${cacheBust}`);
+          if (resPortada.ok) {
+            const portada = await resPortada.json();
+            const numEd = portada.numero_edicion || portada.edicion;
+            const fechaEd = portada.fecha_tapa || portada.fecha;
+            if (numEd) {
+              document.getElementById('topbar-edition').innerHTML = `Buenos Aires &bull; ${numEd}`;
+              document.getElementById('btn-return-home').innerHTML = `&larr; Volver a la portada de la ${numEd}`;
             }
-            figEl.style.display = '';
+            if (fechaEd) {
+              document.getElementById('topbar-date').textContent = fechaEd;
+            }
+            if (portada.lema) {
+              document.getElementById('brand-claim').textContent = portada.lema;
+            }
+          }
+        } catch (e) {}
+
+        // 2. Buscar artículo por ?nota=... usando la misma API de GitHub que index.html
+        const params = new URLSearchParams(window.location.search);
+        const notaParam = params.get('nota');
+        if (!notaParam) return;
+
+        let rawMarkdown = null;
+
+        // Intento A: ruta directa local
+        try {
+          const localRes = await fetch(`contenido/articulos/${encodeURIComponent(notaParam)}${cacheBust}`);
+          if (localRes.ok) {
+            rawMarkdown = await localRes.text();
+          }
+        } catch (e) {}
+
+        // Intento B: directorio de GitHub API (exacto como index.html)
+        if (!rawMarkdown) {
+          const apiDir = `https://api.github.com/repos/macedoniaderecoleta-boop/macedoniaderecoleta/contents/contenido/articulos${cacheBust}`;
+          const dirRes = await fetch(apiDir);
+          if (dirRes.ok) {
+            const files = await dirRes.json();
+            const target = files.find(f => f.name === notaParam)
+              || files.find(f => f.name.toLowerCase() === notaParam.toLowerCase())
+              || (files.filter(f => f.name.endsWith('.md')).length === 1 ? files.find(f => f.name.endsWith('.md')) : null);
+
+            if (target && target.download_url) {
+              const fileRes = await fetch(`${target.download_url}${cacheBust}`);
+              if (fileRes.ok) {
+                rawMarkdown = await fileRes.text();
+              }
+            }
+          }
+        }
+
+        if (!rawMarkdown) throw new Error('Nota no encontrada');
+
+        const { data, body } = parseFrontmatter(rawMarkdown);
+        const titulo = data.title || data.titulo || 'Sin título';
+        const seccion = data.seccion || data.categoria || 'Cultura';
+        const bajada = data.bajada || data.copete || '';
+        const autor = data.autor || 'Redacción Macedonia';
+        const fecha = formatSpanishDate(data.fecha);
+        const imagen = encodeImagePath(data.imagen);
+        const epigrafe = data.epigrafe || '';
+
+        document.title = `${titulo} — Macedonia`;
+        document.getElementById('article-section').textContent = seccion;
+        document.getElementById('article-title').textContent = titulo;
+
+        const standfirstEl = document.getElementById('article-standfirst');
+        if (bajada) {
+          standfirstEl.textContent = bajada;
+          standfirstEl.style.display = '';
+        } else {
+          standfirstEl.style.display = 'none';
+        }
+
+        document.getElementById('article-byline').innerHTML = `Por <strong>${autor}</strong>`;
+
+        const words = body.split(/\s+/).filter(Boolean).length;
+        const mins = Math.max(1, Math.round(words / 200));
+        const infoParts = [];
+        if (fecha) infoParts.push(`<span>Publicado el ${fecha}</span>`);
+        infoParts.push(`<span>Lectura estimada: ${mins} ${mins === 1 ? 'minuto' : 'minutos'}</span>`);
+        document.getElementById('article-reading-info').innerHTML = infoParts.join('<span>&bull;</span>');
+
+        const figEl = document.getElementById('article-figure');
+        if (imagen) {
+          const imgEl = document.getElementById('article-image');
+          imgEl.src = imagen;
+          imgEl.alt = titulo;
+          const capEl = document.getElementById('article-caption');
+          if (epigrafe) {
+            capEl.textContent = epigrafe;
+            capEl.style.display = '';
           } else {
-            figEl.style.display = 'none';
+            capEl.style.display = 'none';
           }
+          figEl.style.display = '';
+        } else {
+          figEl.style.display = 'none';
+        }
 
-          if (body) {
-            document.getElementById('article-body').innerHTML = renderMarkdownBody(body);
-          }
+        if (body) {
+          document.getElementById('article-body').innerHTML = renderMarkdownBody(body);
+        }
 
-          const tagsWrap = document.getElementById('article-tags-wrap');
-          if (seccion) {
-            tagsWrap.innerHTML = '<span class="tags-title">Sección:</span><a href="index.html" class="article-tag">' + seccion + '</a>';
-          }
-        })
-        .catch(() => {
-          document.getElementById('article-title').textContent = 'Artículo no encontrado';
-          document.getElementById('article-standfirst').textContent = 'La pieza solicitada no está disponible o fue trasladada a la hemeroteca.';
-          document.getElementById('article-figure').style.display = 'none';
-          document.getElementById('article-body').innerHTML = '<p>Podés regresar a la portada para explorar los ensayos y crónicas de la edición vigente.</p>';
-        });
+        const tagsWrap = document.getElementById('article-tags-wrap');
+        if (seccion) {
+          tagsWrap.innerHTML = `<span class="tags-title">Sección:</span><a href="index.html" class="article-tag">${seccion}</a>`;
+        }
+      } catch (err) {
+        document.getElementById('article-title').textContent = 'Artículo no encontrado';
+        document.getElementById('article-standfirst').textContent = 'La pieza solicitada no está disponible o fue trasladada a la hemeroteca.';
+        document.getElementById('article-figure').style.display = 'none';
+        document.getElementById('article-body').innerHTML = '<p>Podés regresar a la portada para explorar los ensayos y crónicas de la edición vigente.</p>';
+      } finally {
+        document.documentElement.classList.remove('cms-loading');
+      }
     })();
   </script>
 
