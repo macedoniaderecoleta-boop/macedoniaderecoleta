@@ -370,18 +370,28 @@
         if (!match) return { data: {}, body: md };
         const data = {};
         let currentKey = null;
+
         match[1].split(/\r?\n/).forEach(line => {
-          if (/^\s+/.test(line) && currentKey && typeof data[currentKey] === 'string') {
-            data[currentKey] += ' ' + line.trim().replace(/^['"]|['"]$/g, '');
+          if (/^\s+/.test(line) && currentKey) {
+            const cleanLine = line.trim().replace(/^['"]|['"]$/g, '');
+            if (!cleanLine) return;
+            data[currentKey] = data[currentKey]
+              ? `${data[currentKey]} ${cleanLine}`
+              : cleanLine;
             return;
           }
+
           const idx = line.indexOf(':');
           if (idx > -1) {
             const key = line.slice(0, idx).trim();
             let val = line.slice(idx + 1).trim();
-            val = val.replace(/^['"]|['"]$/g, '');
-            if (val === 'true') val = true;
-            if (val === 'false') val = false;
+            if (/^[|>][-+]?$/.test(val)) {
+              val = '';
+            } else {
+              val = val.replace(/^['"]|['"]$/g, '');
+              if (val === 'true') val = true;
+              if (val === 'false') val = false;
+            }
             data[key] = val;
             currentKey = key;
           }
@@ -506,7 +516,7 @@
                 <span class="story-category">${apertura.seccion || 'Cultura'}</span>
                 <h2 class="story-title"><a href="${linkArt(apertura)}">${apertura.title || ''}</a></h2>
                 ${img ? `<div class="story-media"><img src="${img}" alt="${apertura.title || ''}" class="story-img">${apertura.epigrafe ? `<figcaption class="story-caption">${apertura.epigrafe}</figcaption>` : ''}</div>` : ''}
-                <p class="story-lead-text">${apertura.bajada || ''}</p>
+                ${apertura.bajada ? `<p class="story-lead-text">${apertura.bajada}</p>` : ''}
                 <div class="story-byline">Por <strong>${apertura.autor || 'Redacción'}</strong></div>
               `;
             }
@@ -521,7 +531,7 @@
                     <span class="story-category">${art.seccion || 'Cultura'}</span>
                     ${img && i === 0 ? `<div class="story-media-side"><img src="${img}" alt="${art.title || ''}" class="story-img-side"></div>` : ''}
                     <h3 class="story-title-small"><a href="${linkArt(art)}">${art.title || ''}</a></h3>
-                    <p class="story-excerpt">${art.bajada || ''}</p>
+                    ${art.bajada ? `<p class="story-excerpt">${art.bajada}</p>` : ''}
                     <div class="story-byline">Por <strong>${art.autor || 'Redacción'}</strong></div>
                   </article>
                 `;
@@ -539,7 +549,7 @@
                 <article class="story story-card-block">
                   <span class="story-category">${art.seccion || 'Cultura'}</span>
                   <h4 class="story-title-medium"><a href="${linkArt(art)}">${art.title || ''}</a></h4>
-                  <p class="story-excerpt">${art.bajada || ''}</p>
+                  ${art.bajada ? `<p class="story-excerpt">${art.bajada}</p>` : ''}
                   <div class="story-byline">Por <strong>${art.autor || 'Redacción'}</strong></div>
                 </article>
               `;
