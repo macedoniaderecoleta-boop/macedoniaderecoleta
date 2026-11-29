@@ -206,16 +206,26 @@
         if (!match) return { data: {}, body: md };
         const data = {};
         let currentKey = null;
+
         match[1].split(/\r?\n/).forEach(line => {
-          if (/^\s+/.test(line) && currentKey && typeof data[currentKey] === 'string') {
-            data[currentKey] += ' ' + line.trim().replace(/^['"]|['"]$/g, '');
+          if (/^\s+/.test(line) && currentKey) {
+            const cleanLine = line.trim().replace(/^['"]|['"]$/g, '');
+            if (!cleanLine) return;
+            data[currentKey] = data[currentKey]
+              ? `${data[currentKey]} ${cleanLine}`
+              : cleanLine;
             return;
           }
+
           const idx = line.indexOf(':');
           if (idx > -1) {
             const key = line.slice(0, idx).trim();
             let val = line.slice(idx + 1).trim();
-            val = val.replace(/^['"]|['"]$/g, '');
+            if (/^[|>][-+]?$/.test(val)) {
+              val = '';
+            } else {
+              val = val.replace(/^['"]|['"]$/g, '');
+            }
             data[key] = val;
             currentKey = key;
           }
