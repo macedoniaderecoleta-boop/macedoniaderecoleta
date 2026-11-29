@@ -29,15 +29,15 @@
 
     <div class="topbar">
       <div class="container topbar-inner">
-        <span>Buenos Aires &bull; Edición N° 1</span>
-        <span>Sábado 7 de Noviembre de 2026</span>
+        <span id="topbar-edition">Buenos Aires &bull; Edición N° 1</span>
+        <span id="topbar-date">Sábado 7 de Noviembre de 2026</span>
       </div>
     </div>
 
     <header class="header">
       <div class="container header-inner">
         <h1 class="brand-logo"><a href="index.html">MACEDONIA</a></h1>
-        <p class="brand-claim">Revista Mensual de cultura. Recoleta, Buenos Aires.</p>
+        <p class="brand-claim" id="brand-claim">Revista Mensual de cultura. Recoleta, Buenos Aires.</p>
       </div>
     </header>
 
@@ -60,15 +60,15 @@
     
     <!-- Encabezado editorial del texto -->
     <header class="article-header">
-      <div class="article-section-tag">Arquitectura &bull; Ensayo Urbano</div>
-      <h1 class="article-main-title">El esplendor de la fachada: proporción, mármol y la arquitectura que desafía al tiempo</h1>
-      <p class="article-standfirst">Una lectura profunda sobre los edificios emblemáticos que sobreviven intactos en el norte de la ciudad. Lejos de la ornamentación accesoria, es la exactitud del cálculo y la nobleza de los materiales lo que sostiene su gravedad espacial.</p>
+      <div class="article-section-tag" id="article-section">Arquitectura &bull; Ensayo Urbano</div>
+      <h1 class="article-main-title" id="article-title">El esplendor de la fachada: proporción, mármol y la arquitectura que desafía al tiempo</h1>
+      <p class="article-standfirst" id="article-standfirst">Una lectura profunda sobre los edificios emblemáticos que sobreviven intactos en el norte de la ciudad. Lejos de la ornamentación accesoria, es la exactitud del cálculo y la nobleza de los materiales lo que sostiene su gravedad espacial.</p>
       
       <div class="article-meta-bar">
-        <div class="article-byline-full">
+        <div class="article-byline-full" id="article-byline">
           Por <strong>José Carmuega</strong>
         </div>
-        <div class="article-reading-info">
+        <div class="article-reading-info" id="article-reading-info">
           <span>Publicado en Edición N° 1</span>
           <span>&bull;</span>
           <span>Lectura estimada: 6 minutos</span>
@@ -77,15 +77,15 @@
     </header>
 
     <!-- Imagen Principal con Epígrafe Editorial -->
-    <figure class="article-lead-figure">
-      <img src="hotel.jpg" alt="Fachada histórica señorial" class="article-lead-image">
-      <figcaption class="article-img-caption">
+    <figure class="article-lead-figure" id="article-figure">
+      <img src="hotel.jpg" alt="Fachada histórica señorial" class="article-lead-image" id="article-image">
+      <figcaption class="article-img-caption" id="article-caption">
         Perspectiva de la cornisa superior y vanos de piedra. Fotografía de archivo para Macedonia por Redacción Central.
       </figcaption>
     </figure>
 
     <!-- Contenido y Desarrollo del Texto -->
-    <div class="article-body-content">
+    <div class="article-body-content" id="article-body">
       
       <p class="lead-paragraph">
         Caminar por las veredas de Recoleta durante las primeras horas de la mañana permite redescubrir una cualidad que suele pasar desapercibida bajo el rumor del tráfico moderno: el peso visual de las fachadas concebidas bajo la lógica de la permanencia. En una época dominada por cerramientos de vidrio efímeros y tabiques de rápida obsolescencia, las construcciones erigidas en las primeras décadas del siglo pasado continúan emitiendo un mensaje de rigor constructivo que merece ser analizado con detenimiento.
@@ -128,20 +128,20 @@
         Preservar esta escala no constituye un mero ejercicio conservacionista de museo al aire libre; es una defensa de la calidad de vida ciudadana. En la medida en que una comunidad comprende el valor de sus hitos arquitectónicos, desarrolla una mirada crítica capaz de exigir que la nueva arquitectura pública y privada dialogue con respeto ante la memoria del suelo que ocupa.
       </p>
 
-      <!-- Cierre del texto y etiquetas de la nota -->
-      <div class="article-tags-wrap">
-        <span class="tags-title">Temas relacionados:</span>
-        <a href="#" class="article-tag">Arquitectura</a>
-        <a href="#" class="article-tag">Patrimonio Histórico</a>
-        <a href="#" class="article-tag">Recoleta</a>
-        <a href="#" class="article-tag">Urbanismo</a>
-      </div>
+    </div>
 
-      <!-- Enlace para volver a la portada -->
-      <div class="article-return-bar">
-        <a href="index.html" class="btn-return">&larr; Volver a la portada de la Edición N° 1</a>
-      </div>
+    <!-- Cierre del texto y etiquetas de la nota -->
+    <div class="article-tags-wrap" id="article-tags-wrap">
+      <span class="tags-title">Temas relacionados:</span>
+      <a href="#" class="article-tag">Arquitectura</a>
+      <a href="#" class="article-tag">Patrimonio Histórico</a>
+      <a href="#" class="article-tag">Recoleta</a>
+      <a href="#" class="article-tag">Urbanismo</a>
+    </div>
 
+    <!-- Enlace para volver a la portada -->
+    <div class="article-return-bar">
+      <a href="index.html" class="btn-return" id="btn-return-home">&larr; Volver a la portada de la Edición N° 1</a>
     </div>
 
   </main>
@@ -203,11 +203,11 @@
         <div class="footer-block">
           <h6 class="footer-subheading">Institucional</h6>
           <ul class="footer-dark-links">
-            <li><a href="#">Manifiesto de Edición</a></li>
-            <li><a href="#">Pautas de Colaboración</a></li>
-            <li><a href="#">Patrocinio y Mecenazgo</a></li>
-            <li><a href="#">Política de Transparencia</a></li>
-            <li><a href="#">Hemeroteca de Ediciones</a></li>
+            <li><a href="pagina.html?doc=manifiesto">Manifiesto de Edición</a></li>
+            <li><a href="pagina.html?doc=pautas">Pautas de Colaboración</a></li>
+            <li><a href="pagina.html?doc=patrocinio">Patrocinio y Mecenazgo</a></li>
+            <li><a href="pagina.html?doc=transparencia">Política de Transparencia</a></li>
+            <li><a href="archivo.html">Hemeroteca de Ediciones</a></li>
           </ul>
         </div>
 
@@ -223,6 +223,167 @@
 
     </div>
   </footer>
+
+  <!-- LECTOR DINÁMICO DE ARTÍCULOS DESDE PAGES CMS -->
+  <script>
+    (function () {
+      const cacheBust = '?v=' + Date.now();
+
+      function parseFrontmatter(mdText) {
+        const match = mdText.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
+        if (!match) return { data: {}, body: mdText };
+        const data = {};
+        match[1].split('\n').forEach(line => {
+          const idx = line.indexOf(':');
+          if (idx > -1) {
+            const key = line.slice(0, idx).trim();
+            let val = line.slice(idx + 1).trim();
+            if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+              val = val.slice(1, -1);
+            }
+            data[key] = val;
+          }
+        });
+        return { data, body: match[2].trim() };
+      }
+
+      function formatInlineMarkdown(text) {
+        return text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em>$1</em>')
+          .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      }
+
+      function renderMarkdownBody(mdBody) {
+        const blocks = mdBody.split(/\n\s*\n/);
+        let isFirstParagraph = true;
+        return blocks.map(block => {
+          const trimmed = block.trim();
+          if (!trimmed) return '';
+          if (trimmed.startsWith('### ')) {
+            return '<h3 class="article-subheading">' + formatInlineMarkdown(trimmed.slice(4)) + '</h3>';
+          }
+          if (trimmed.startsWith('## ')) {
+            return '<h3 class="article-subheading">' + formatInlineMarkdown(trimmed.slice(3)) + '</h3>';
+          }
+          if (trimmed.startsWith('> ')) {
+            const quoteText = trimmed.replace(/^>\s?/gm, '');
+            return '<blockquote class="article-pullquote">' + formatInlineMarkdown(quoteText) + '</blockquote>';
+          }
+          const cls = isFirstParagraph ? ' class="lead-paragraph"' : '';
+          isFirstParagraph = false;
+          return '<p' + cls + '>' + formatInlineMarkdown(trimmed).replace(/\n/g, '<br>') + '</p>';
+        }).join('\n');
+      }
+
+      function formatSpanishDate(dateStr) {
+        if (!dateStr) return '';
+        const clean = dateStr.split('T')[0];
+        const parts = clean.split('-');
+        if (parts.length !== 3) return dateStr;
+        const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+        const day = parseInt(parts[2], 10);
+        const month = months[parseInt(parts[1], 10) - 1] || parts[1];
+        return day + ' de ' + month + ' de ' + parts[0];
+      }
+
+      // 1. Cargar datos de edición vigente
+      fetch('contenido/portada.json' + cacheBust)
+        .then(r => r.ok ? r.json() : null)
+        .then(portada => {
+          if (!portada) return;
+          if (portada.edicion) {
+            document.getElementById('topbar-edition').innerHTML = 'Buenos Aires &bull; ' + portada.edicion;
+            document.getElementById('btn-return-home').innerHTML = '&larr; Volver a la portada de la ' + portada.edicion;
+          }
+          if (portada.fecha) {
+            document.getElementById('topbar-date').textContent = portada.fecha;
+          }
+          if (portada.lema) {
+            document.getElementById('brand-claim').textContent = portada.lema;
+          }
+        })
+        .catch(() => {});
+
+      // 2. Cargar artículo solicitado por parámetro ?nota=...
+      const params = new URLSearchParams(window.location.search);
+      const notaFile = params.get('nota');
+      if (!notaFile) return;
+
+      const safeFile = notaFile.replace(/[^a-zA-Z0-9._-]/g, '');
+      fetch('contenido/articulos/' + safeFile + cacheBust)
+        .then(r => {
+          if (!r.ok) throw new Error('Nota no encontrada');
+          return r.text();
+        })
+        .then(raw => {
+          const { data, body } = parseFrontmatter(raw);
+          const titulo = data.titulo || data.title || 'Sin título';
+          const seccion = data.seccion || data.categoria || 'Cultura';
+          const bajada = data.bajada || data.copete || '';
+          const autor = data.autor || 'Redacción Macedonia';
+          const fecha = formatSpanishDate(data.fecha);
+          const imagen = (data.imagen || '').replace(/^\/+/, '');
+          const epigrafe = data.epigrafe || '';
+
+          document.title = titulo + ' — Macedonia';
+          document.getElementById('article-section').textContent = seccion;
+          document.getElementById('article-title').textContent = titulo;
+
+          const standfirstEl = document.getElementById('article-standfirst');
+          if (bajada) {
+            standfirstEl.textContent = bajada;
+            standfirstEl.style.display = '';
+          } else {
+            standfirstEl.style.display = 'none';
+          }
+
+          document.getElementById('article-byline').innerHTML = 'Por <strong>' + autor + '</strong>';
+
+          const words = body.split(/\s+/).filter(Boolean).length;
+          const mins = Math.max(1, Math.round(words / 200));
+          const infoParts = [];
+          if (fecha) infoParts.push('<span>Publicado el ' + fecha + '</span>');
+          infoParts.push('<span>Lectura estimada: ' + mins + ' ' + (mins === 1 ? 'minuto' : 'minutos') + '</span>');
+          document.getElementById('article-reading-info').innerHTML = infoParts.join('<span>&bull;</span>');
+
+          const figEl = document.getElementById('article-figure');
+          if (imagen) {
+            const imgEl = document.getElementById('article-image');
+            imgEl.src = imagen;
+            imgEl.alt = titulo;
+            const capEl = document.getElementById('article-caption');
+            if (epigrafe) {
+              capEl.textContent = epigrafe;
+              capEl.style.display = '';
+            } else {
+              capEl.style.display = 'none';
+            }
+            figEl.style.display = '';
+          } else {
+            figEl.style.display = 'none';
+          }
+
+          if (body) {
+            document.getElementById('article-body').innerHTML = renderMarkdownBody(body);
+          }
+
+          const tagsWrap = document.getElementById('article-tags-wrap');
+          if (seccion) {
+            tagsWrap.innerHTML = '<span class="tags-title">Sección:</span><a href="index.html" class="article-tag">' + seccion + '</a>';
+          }
+        })
+        .catch(() => {
+          document.getElementById('article-title').textContent = 'Artículo no encontrado';
+          document.getElementById('article-standfirst').textContent = 'La pieza solicitada no está disponible o fue trasladada a la hemeroteca.';
+          document.getElementById('article-figure').style.display = 'none';
+          document.getElementById('article-body').innerHTML = '<p>Podés regresar a la portada para explorar los ensayos y crónicas de la edición vigente.</p>';
+        });
+    })();
+  </script>
 
 </body>
 </html>
