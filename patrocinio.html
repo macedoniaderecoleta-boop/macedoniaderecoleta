@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Patrocinio y Mecenazgo — Macedonia</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Josefin+Sans:wght@600;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Estilos locales exclusivos para Patrocinio (en sintonía con style.css) */
+    .patrocinio-container {
+      max-width: 1040px;
+      margin: 52px auto 84px auto;
+      padding: 0 24px;
+    }
+
+    .patrocinio-prose {
+      max-width: 780px;
+    }
+
+    .patrocinio-plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 36px 0 48px 0;
+    }
+
+    .plan-card {
+      background-color: #ffffff;
+      border: 1px solid var(--rule-light);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+      border-color: var(--accent-borravino);
+    }
+
+    .plan-badge {
+      font-family: var(--font-sans-bold);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-borravino);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .plan-name {
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: var(--text-primary);
+      border-top: 1px solid var(--rule-light);
+      border-bottom: 1px solid var(--rule-light);
+      padding: 12px 0;
+      margin-bottom: 16px;
+    }
+
+    .plan-price span {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .plan-desc {
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    .plan-where-list {
+      list-style: none;
+      margin: 0 0 24px 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      flex-grow: 1;
+    }
+
+    .plan-where-list li {
+      border-bottom: 1px dashed var(--rule-light);
+      padding-bottom: 10px;
+    }
+
+    .plan-where-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .plan-where-list strong {
+      color: var(--accent-borravino);
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 2px;
+    }
+
+    .plan-btn {
+      display: block;
+      text-align: center;
+      font-family: var(--font-sans-bold);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      border: 1px solid var(--rule-strong);
+      padding: 11px 16px;
+      transition: all 0.2s ease;
+    }
+
+    .plan-btn:hover {
+      background-color: var(--accent-borravino);
+      border-color: var(--accent-borravino);
+      color: #ffffff;
+    }
+
+    .editor-bio-box {
+      background-color: #f7f6f2;
+      border: 1px solid var(--rule-light);
+      padding: 26px 30px;
+      margin: 40px 0;
+      max-width: 780px;
+    }
+
+    .patrocinio-cta-bar {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    /* Aparición suave al cargar y al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .plan-card.reveal:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+
+    .plan-card.reveal:nth-child(3) {
+      transition-delay: 0.2s;
+    }
+
+    @media (max-width: 900px) {
+      .patrocinio-plans-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO COMPLETO FIJO -->
+  <div class="header-sticky-wrapper">
+
+    <div class="sub-nav-bar">
+      <div class="container sub-nav-inner">
+        <a href="#">Museos</a>
+        <a href="#">Agenda</a>
+        <a href="#">Galerías</a>
+        <a href="#">Bibliotecas</a>
+        <a href="#">Cafés &amp; Tertulias</a>
+        <a href="#">Teatro</a>
+        <a href="#">Conciertos</a>
+        <a href="#">Archivos</a>
+      </div>
+    </div>
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span id="topbar-edition">Buenos Aires &bull; Edición N° 1</span>
+        <span id="topbar-date">Sábado 7 de Noviembre de 2026</span>
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="container header-inner">
+        <h1 class="brand-logo"><a href="index.html">MACEDONIA</a></h1>
+        <p class="brand-claim" id="brand-claim">Revista Mensual de cultura. Recoleta, Buenos Aires.</p>
+      </div>
+    </header>
+
+    <nav class="nav">
+      <div class="container nav-inner">
+        <a href="index.html">Portada</a>
+        <a href="#">Arte</a>
+        <a href="#">Literatura</a>
+        <a href="#">Pintura</a>
+        <a href="#">Arquitectura</a>
+        <a href="#">Turismo</a>
+        <a href="#">Parroquiales</a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="patrocinio-container">
+
+    <header class="static-page-header patrocinio-prose reveal">
+      <span class="static-page-eyebrow">Institucional &bull; Alianzas y Mecenazgo</span>
+      <h1 class="static-page-title">Patrocinio y Mecenazgo</h1>
+      <p class="static-page-subtitle">Acompañar una publicación cultural independiente pensada desde Recoleta para el mundo.</p>
+      <div class="static-page-divider"></div>
+    </header>
+
+    <div class="static-page-body">
+
+      <!-- 1. PRESENTACIÓN Y PROPÓSITO -->
+      <div class="patrocinio-prose reveal">
+        <p class="static-lead-paragraph">
+          <strong>Macedonia</strong> se inscribe en la larga y fecunda tradición de las revistas culturales argentinas: espacios de lectura pausada, oficio editorial y diálogo vivo entre las artes, las letras, la arquitectura y la ciudad.
+        </p>
+
+        <p>
+          Nacemos en Recoleta, pero nuestra mirada no se agota en una esquina ni en una frontera. Queremos mostrar el rostro humano de la cultura del país y del mundo —las personas, los talleres, los libros, las obras y las conversaciones que sostienen nuestra época— desde un barrio emblemático de Buenos Aires hacia cualquier lector, esté donde esté.
+        </p>
+
+        <h3 class="static-section-title">Por qué acompañar este proyecto</h3>
+        <p>
+          En un ecosistema saturado por la prisa y el algoritmo, Macedonia ofrece un ámbito cuidado, sobrio y duradero. Estar presente en la revista permite que una marca, una institución, un estudio, una librería, una galería o un café vincule su nombre con el prestigio de la palabra pensada y con una comunidad atenta.
+        </p>
+        <p>
+          Al mismo tiempo, estamos trabajando de forma sostenida en la construcción de una base de datos cultural propia para llegar a todo Recoleta como primer núcleo territorial y, desde allí, extender la red hacia los principales núcleos culturales de la Argentina.
+        </p>
+      </div>
+
+      <!-- 2. LOS 3 VALORES MENSUALES -->
+      <h3 class="static-section-title reveal" style="max-width: 100%; margin-top: 48px;">Modalidades de acompañamiento mensual</h3>
+
+      <section class="patrocinio-plans-grid">
+
+        <!-- PLAN 1 -->
+        <article class="plan-card reveal">
+          <span class="plan-badge">Nivel 01</span>
+          <h4 class="plan-name">Presencia Aliada</h4>
+          <div class="plan-price">$60.000 <span>/ mes</span></div>
+          <p class="plan-desc">Pensado para cafés, librerías, galerías y espacios culturales que quieren formar parte de la revista.</p>
+          <ul class="plan-where-list">
+            <li>
+              <strong>En la portada</strong>
+              Mención de texto dentro de la sección <em>Las 10 Parroquiales</em> (gacetilla en portada).
+            </li>
+            <li>
+              <strong>En el pie del sitio</strong>
+              Inclusión del nombre y rubro en el apartado de <em>Espacios Aliados</em>.
+            </li>
+          </ul>
+          <a href="mailto:macedoniaderecoleta@gmail.com?subject=Consulta%20Presencia%20Aliada%20-%20Macedonia" class="plan-btn">Consultar este espacio</a>
+        </article>
+
+        <!-- PLAN 2 -->
+        <article class="plan-card reveal">
+          <span class="plan-badge">Nivel 02</span>
+          <h4 class="plan-name">Módulo Editorial</h4>
+          <div class="plan-price">$120.000 <span>/ mes</span></div>
+          <p class="plan-desc">Pensado para estudios de arquitectura, editoriales, marcas e instituciones culturales.</p>
+          <ul class="plan-where-list">
+            <li>
+              <strong>En la portada</strong>
+              Banner horizontal intermedio en <em>index.html</em> o módulo lateral en la columna derecha, con botón y enlace directo (o pieza gráfica).
+            </li>
+            <li>
+              <strong>En redes</strong>
+              Mención y etiqueta en las publicaciones de Instagram <em>@revistamacedonia</em> al salir la edición.
+            </li>
+          </ul>
+          <a href="mailto:macedoniaderecoleta@gmail.com?subject=Consulta%20Modulo%20Editorial%20-%20Macedonia" class="plan-btn">Consultar este espacio</a>
+        </article>
+
+        <!-- PLAN 3 -->
+        <article class="plan-card reveal">
+          <span class="plan-badge">Nivel 03</span>
+          <h4 class="plan-name">Mecenazgo de Edición</h4>
+          <div class="plan-price">$250.000 <span>/ mes</span></div>
+          <p class="plan-desc">Pensado para empresas, fundaciones y entidades que acompañan el proyecto de forma integral.</p>
+          <ul class="plan-where-list">
+            <li>
+              <strong>En la portada</strong>
+              Banner principal de cabecera (justo debajo del menú negro en <em>index.html</em>), el lugar de mayor visibilidad del sitio.
+            </li>
+            <li>
+              <strong>En todo el sitio</strong>
+              Mención destacada como <em>Mecenas de la Edición</em> en el pie de página de cada sección.
+            </li>
+            <li>
+              <strong>En redes y encuentros</strong>
+              Acompañamiento destacado en la difusión de cada entrega y en las actividades culturales que organice la revista.
+            </li>
+          </ul>
+          <a href="mailto:macedoniaderecoleta@gmail.com?subject=Consulta%20Mecenazgo%20de%20Edicion%20-%20Macedonia" class="plan-btn">Consultar este espacio</a>
+        </article>
+
+      </section>
+
+      <!-- 3. DIRECCIÓN EDITORIAL (NO INDEXADO POR META ROBOTS) -->
+      <div class="editor-bio-box reveal">
+        <h4 class="static-notice-title">Dirección Editorial</h4>
+        <p class="static-notice-text">
+          Macedonia es dirigida por <strong>José Carmuega</strong>, periodista, editor y consultor en comunicación con más de 25 años de trayectoria. Fue Editor General de <em>Vivienda — La revista de la construcción</em> (1999–2011), director de prensa y comunicación institucional en la Universidad Nacional del Oeste (UNO) y colaborador en medios nacionales como <em>Clarín</em> y <em>MDZ</em>.
+        </p>
+      </div>
+
+      <!-- 4. CTA FINAL: MEDIA KIT COMPLETO -->
+      <div class="static-notice-box patrocinio-prose reveal">
+        <h4 class="static-notice-title">Solicitar Media Kit completo</h4>
+        <p class="static-notice-text">
+          Contamos con un dossier detallado con el perfil de audiencia, formatos gráficos, calendario anual y propuestas a medida para cada institución, comercio o empresa. Escribinos directamente para recibirlo:
+        </p>
+        <div class="patrocinio-cta-bar">
+          <a href="mailto:macedoniaderecoleta@gmail.com?subject=Solicitud%20Media%20Kit%20-%20Revista%20Macedonia" class="btn-return">Escribir por correo</a>
+          <a href="#" id="wa-patrocinio-btn" rel="nofollow noopener noreferrer" class="btn-secondary">Escribir por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="static-return-bar reveal">
+        <a href="index.html" class="btn-return" id="btn-return-home">&larr; Volver a la portada</a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- PIE DE PÁGINA NEGRO -->
+  <footer class="footer-dark">
+    <div class="container">
+
+      <div class="footer-row-top">
+        <div class="footer-brand-wrap">
+          <div class="footer-dark-logo">MACEDONIA</div>
+          <p class="footer-about">
+            Macedonia es una revista cultural editada mensualmente en el barrio de Recoleta, Ciudad Autónoma de Buenos Aires. Concebida bajo la tradición del periodismo de autor, la revista reúne crítica de arte, arquitectura, literatura de largo aliento, memorias urbanas y crónica territorial. Su nombre rinde homenaje a la goleta que condujo al Libertador a las aguas de Guayaquil, símbolo de rumbo, rigor y vocación americana.
+          </p>
+        </div>
+
+        <div class="footer-contact-wrap">
+          <h5 class="footer-dark-heading">Correspondencia &amp; Redes</h5>
+
+          <a href="mailto:macedoniaderecoleta@gmail.com" class="btn-dispatch">
+            <span class="dispatch-pulse"></span>
+            Escribir a la Redacción
+          </a>
+
+          <ul class="footer-contact-list">
+            <li><span>Correo:</span> <a href="mailto:macedoniaderecoleta@gmail.com">macedoniaderecoleta@gmail.com</a></li>
+            <li><span>Instagram:</span> <a href="https://instagram.com/revistamacedonia" target="_blank" rel="noopener noreferrer">@revistamacedonia</a></li>
+            <li><span>LinkedIn:</span> <a href="https://instagram.com/revistamacedonia" target="_blank" rel="noopener noreferrer">Macedonia Revista Cultural</a></li>
+            <li><span>WhatsApp:</span> <a href="#" id="wa-footer-link" rel="nofollow noopener noreferrer">Enviar mensaje directo</a></li>
+            <li><span>Sede:</span> Recoleta, CABA</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-dark-divider"></div>
+
+      <div class="footer-grid-bottom">
+
+        <div class="footer-block">
+          <h6 class="footer-subheading">Dirección</h6>
+          <p class="footer-staff-line"><strong>Dirección General:</strong> Dirección Editorial Macedonia</p>
+          <p class="footer-staff-line"><strong>Redacción:</strong> Recoleta, Buenos Aires</p>
+        </div>
+
+        <div class="footer-block">
+          <h6 class="footer-subheading">Secciones</h6>
+          <ul class="footer-dark-links">
+            <li><a href="#">Arquitectura &amp; Ciudad</a></li>
+            <li><a href="#">Literatura &amp; Ensayos</a></li>
+            <li><a href="#">Pintura &amp; Artes Visuales</a></li>
+            <li><a href="#">Turismo de Autor</a></li>
+            <li><a href="#">Parroquiales y Agenda</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-block">
+          <h6 class="footer-subheading">Institucional</h6>
+          <ul class="footer-dark-links">
+            <li><a href="pagina.html?doc=manifiesto">Manifiesto de Edición</a></li>
+            <li><a href="pagina.html?doc=pautas">Pautas de Colaboración</a></li>
+            <li><a href="patrocinio.html">Patrocinio y Mecenazgo</a></li>
+            <li><a href="pagina.html?doc=transparencia">Política de Transparencia</a></li>
+            <li><a href="archivo.html">Hemeroteca de Ediciones</a></li>
+            <li><a href="creditos.html">Staff &amp; Directorio</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-block">
+          <h6 class="footer-subheading">Edición Impresa &amp; Digital</h6>
+          <p class="footer-small-text">
+            Publicación inscripta en la Dirección Nacional del Derecho de Autor. Registro de la Propiedad Intelectual en trámite. ISSN en gestión. Todos los artículos firmados representan la voz de sus respectivos autores.
+          </p>
+          <p class="footer-copy">&copy; 2026 MACEDONIA &bull; Buenos Aires, República Argentina.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- CONECTOR PORTADA + WHATSAPP OCULTO + APARICIÓN SUAVE -->
+  <script>
+    (function () {
+      const cacheBust = '?v=' + Date.now();
+      fetch('contenido/portada.json' + cacheBust)
+        .then(r => r.ok ? r.json() : null)
+        .then(portada => {
+          if (!portada) return;
+          const numEd = portada.numero_edicion || portada.edicion;
+          const fechaEd = portada.fecha_tapa || portada.fecha;
+          if (numEd) {
+            document.getElementById('topbar-edition').innerHTML = 'Buenos Aires &bull; ' + numEd;
+            document.getElementById('btn-return-home').innerHTML = '&larr; Volver a la portada de la ' + numEd;
+          }
+          if (fechaEd) {
+            document.getElementById('topbar-date').textContent = fechaEd;
+          }
+          if (portada.lema) {
+            document.getElementById('brand-claim').textContent = portada.lema;
+          }
+        })
+        .catch(() => {});
+
+      // Armado dinámico del enlace de WhatsApp (no queda en texto plano indexable)
+      const p1 = '54911';
+      const p2 = '5853';
+      const p3 = '4321';
+      const waUrl = 'https://wa.me/' + p1 + p2 + p3 + '?text=' + encodeURIComponent('Hola, me interesa recibir el Media Kit y conocer las opciones de patrocinio en Revista Macedonia.');
+
+      const waBtn = document.getElementById('wa-patrocinio-btn');
+      const waFooter = document.getElementById('wa-footer-link');
+      if (waBtn) {
+        waBtn.href = waUrl;
+        waBtn.target = '_blank';
+      }
+      if (waFooter) {
+        waFooter.href = waUrl;
+        waFooter.target = '_blank';
+      }
+
+      // Aparición suave con IntersectionObserver
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => observer.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+
+</body>
+</html>
